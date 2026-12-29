@@ -1,6 +1,6 @@
 # SSRF in APIs — Enterprise Penetration Testing Field Notes
 
-> **Author:** Dheeraj Kumar Jayaswal — Senior Penetration Tester | 6+ Years Enterprise AppSec
+> **Author:** Dheeraj Kumar Jayaswal — Senior Penetration Tester | 10+ Years Offensive Security
 >
 > **Category:** API Security — OWASP API7:2023 Server Side Request Forgery
 >
@@ -341,7 +341,7 @@ Monitor **egress** from the API tier: alert on outbound connections to private/l
 ---
 <div align="center">
 
-*Part of [AppSec From The Trenches](README.md) — Real notes from 6+ years of enterprise penetration testing.*
+*Part of [AppSec From The Trenches](README.md) — Real notes from 10+ years of enterprise penetration testing.*
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Dheeraj%20Kumar%20Jayaswal-0077B5?style=flat-square&logo=linkedin&logoColor=white)](https://linkedin.com/in/dheerajkumarjayaswal)
 

@@ -3,7 +3,7 @@
 > 🧪 **Local practice target:** spin up this repo's deliberately-vulnerable JSON API at **[`labs/vuln-api/`](labs/vuln-api/)** (`pip install flask && python3 labs/vuln-api/app.py` → http://127.0.0.1:5000/, spec at /openapi.json) and practise the commands below against it — localhost only, dummy data, host-safe by design.
 
 
-> **Author:** Dheeraj Kumar Jayaswal — Senior Penetration Tester | 6+ Years Enterprise AppSec
+> **Author:** Dheeraj Kumar Jayaswal — Senior Penetration Tester | 10+ Years Offensive Security
 >
 > **Category:** API Security — Documentation Exposure & Specification Abuse
 >
@@ -441,7 +441,7 @@ Swagger tracks deprecated endpoints with `"deprecated": true`. These endpoints w
 ---
 <div align="center">
 
-*Part of [AppSec From The Trenches](README.md) — Real notes from 6+ years of enterprise penetration testing.*
+*Part of [AppSec From The Trenches](README.md) — Real notes from 10+ years of enterprise penetration testing.*
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Dheeraj%20Kumar%20Jayaswal-0077B5?style=flat-square&logo=linkedin&logoColor=white)](https://linkedin.com/in/dheerajkumarjayaswal)
 
