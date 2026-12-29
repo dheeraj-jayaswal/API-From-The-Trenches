@@ -363,6 +363,10 @@ An order object (which you own) has a user object field (which might be someone 
 
 ---
 
+## 🧑‍💻 Hands-On — Runnable Lab (vulnerable → prove → fixed)
+
+> ▶ **Offline skill drill (pure-Python, no deps):** **[`labs/graphql/`](labs/graphql/)** — introspection on + no depth/cost/batch limits → introspection off + depth/cost/batch limits + field authz (GraphQL). Dummy `CANARY-7F3A`, non-weaponized. Run the `vulnerable_*` then the `fixed_*`, then practise against the local `labs/vuln-api/` target.
+
 ## 🔗 References
 - [OWASP GraphQL Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html)
 - [PortSwigger GraphQL API Vulnerabilities](https://portswigger.net/web-security/graphql)

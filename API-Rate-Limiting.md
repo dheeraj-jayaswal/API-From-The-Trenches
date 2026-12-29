@@ -302,6 +302,10 @@ Many enterprise rate limiting implementations use IP address as the key. If the 
 
 ---
 
+## 🧑‍💻 Hands-On — Runnable Lab (vulnerable → prove → fixed)
+
+> ▶ **Offline skill drill (pure-Python, no deps):** **[`labs/resource-consumption/`](labs/resource-consumption/)** — no rate limit + unbounded page size (brute force + DoS) → lockout/rate-limit + clamped max page (API4:2023). Dummy `CANARY-7F3A`, non-weaponized. Run the `vulnerable_*` then the `fixed_*`, then practise against the local `labs/vuln-api/` target.
+
 ## 🔗 References
 - [OWASP API4:2023 — Unrestricted Resource Consumption](https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/)
 - [OWASP Blocking Brute Force Attacks](https://owasp.org/www-community/controls/Blocking_Brute_Force_Attacks)
