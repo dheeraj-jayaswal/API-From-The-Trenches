@@ -1,5 +1,8 @@
 # Swagger & OpenAPI Security — Enterprise Penetration Testing Field Notes
 
+> 🧪 **Local practice target:** spin up this repo's deliberately-vulnerable JSON API at **[`labs/vuln-api/`](labs/vuln-api/)** (`pip install flask && python3 labs/vuln-api/app.py` → http://127.0.0.1:5000/, spec at /openapi.json) and practise the commands below against it — localhost only, dummy data, host-safe by design.
+
+
 > **Author:** Dheeraj Kumar Jayaswal — Senior Penetration Tester | 6+ Years Enterprise AppSec
 >
 > **Category:** API Security — Documentation Exposure & Specification Abuse

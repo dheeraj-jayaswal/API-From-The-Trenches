@@ -33,6 +33,30 @@ and in CI.
 *(Tool & recon pages — Burp, Postman, API-RECON, OpenAPI/Swagger — practise against the local
 [`vuln-api/`](vuln-api/) target added in Phase 2.)*
 
+## Run every offline lab at once
+
+```bash
+bash labs/run_all.sh      # runs all offline vulnerable_* + fixed_* (22 scripts), PASS/FAIL, non-zero exit on any error
+```
+
+A GitHub Actions workflow ([`.github/workflows/labs.yml`](../.github/workflows/labs.yml)) runs the same
+harness on every push/PR touching `labs/`, so the drills never bit-rot. Pure Python 3 stdlib — no deps,
+no network. A lab dir with a `.skip_run_all` marker is skipped.
+
+## Live practice target — [`vuln-api/`](vuln-api/)
+
+A deliberately-vulnerable **local JSON API** (localhost only, dummy data, broken by design) giving the
+**tool & recon** pages a real target — Burp, Postman, API-RECON, OpenAPI/Swagger, ffuf, nuclei. Its
+endpoints mirror the OWASP API Top 10 (2023) labs.
+
+```bash
+pip install flask && python3 labs/vuln-api/app.py      # http://127.0.0.1:5000/  (spec at /openapi.json)
+```
+
+**Host-safe:** the SSRF endpoint uses an in-process fake internal map (no real sockets). It needs Flask
++ a server, so it's **excluded from `run_all`/CI** (`.skip_run_all`). Per-endpoint guide in its
+[README](vuln-api/README.md).
+
 ## Conventions
 
 - `vulnerable_*` demonstrates the flaw; `fixed_*` is the remediation; both run standalone.
