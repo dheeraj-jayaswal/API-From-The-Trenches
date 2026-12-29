@@ -98,29 +98,57 @@ What this means for enterprise testing:
 | 12 | API Versioning Security | [API-Versioning-Security.md](API-Versioning-Security.md) |
 | 13 | OpenAPI / Swagger Security | [OpenAPI-Swagger-Security.md](OpenAPI-Swagger-Security.md) |
 | 14 | API7–API10 Coverage | [API-OWASP-7-to-10.md](API-OWASP-7-to-10.md) |
+| 15 | Unrestricted Access to Sensitive Business Flows (API6) | [Business-Flows.md](Business-Flows.md) |
 
 ### 🔷 Tooling
 
 | # | Topic | File |
 |---|---|---|
-| 15 | Burp Suite Pro for API Testing | [Burp-Suite-Pro-for-API-Security-Testing.md](Burp-Suite-Pro-for-API-Security-Testing.md) |
+| 16 | Burp Suite Pro for API Testing | [Burp-Suite-Pro-for-API-Security-Testing.md](Burp-Suite-Pro-for-API-Security-Testing.md) |
+
+---
+
+## 🧪 Hands-On Labs
+
+Every OWASP API Top 10 (2023) category + GraphQL has a **runnable, offline skill-drill lab** — a
+*vulnerable* API handler, how to *prove it*, and the *fixed* handler — plus a deliberately-vulnerable
+**local JSON API** target for tool/recon practice. All offline labs are **pure Python 3 stdlib** (no
+deps, no network) and run in CI.
+
+```bash
+bash labs/run_all.sh                                   # run all 22 offline scripts (PASS/FAIL)
+pip install flask && python3 labs/vuln-api/app.py      # the live target → http://127.0.0.1:5000/
+```
+
+- **[`labs/`](labs/README.md)** — index of all 11 labs, mapped to the OWASP API Top 10 (2023).
+- **[`labs/vuln-api/`](labs/vuln-api/)** — the live JSON API target (localhost-only, dummy data,
+  host-safe) that the Burp / Postman / API-RECON / OpenAPI pages drive against.
+- **CI:** [`.github/workflows/labs.yml`](.github/workflows/labs.yml) runs the harness on every push/PR.
+
+> ⚠️ Authorized / lab use only — deliberately-insecure samples with dummy `CANARY-` data; nothing
+> weaponized. Run only against the labs or targets you own.
 
 ---
 
 ## 🏆 OWASP API Security Top 10 Coverage
 
-| OWASP API Risk | Write-up Coverage | Severity in Enterprise |
-|---|---|---|
-| API1 — Broken Object Level Authorization | REST API, GraphQL | Critical |
-| API2 — Broken Authentication | Auth Methods | Critical |
-| API3 — Broken Object Property Level Auth | REST API (Mass Assignment) | High–Critical |
-| API4 — Unrestricted Resource Consumption | REST API (Rate Limiting), GraphQL (Batching) | Medium–High |
-| API5 — Broken Function Level Authorization | REST API, GraphQL | Critical |
-| API6 — Unrestricted Access to Sensitive Flows | REST API (Business Logic) | High |
-| API7 — Server Side Request Forgery | GraphQL (Mutations) | Critical |
-| API8 — Security Misconfiguration | API Recon, GraphQL | High–Critical |
-| API9 — Improper Inventory Management | API Recon (Version Enum) | High |
-| API10 — Unsafe Consumption of APIs | Auth Methods (OAuth) | High |
+> Framework currency: the OWASP API Security Top 10 current edition is **2023** (verified Dec 2026 — no
+> successor announced; the "2025" lists are the separate *web* Top 10). Category numbers are named, not
+> asserted — confirm per engagement before a client report.
+
+| OWASP API Risk (2023) | Write-up | Runnable Lab | Severity in Enterprise |
+|---|---|---|---|
+| API1 — Broken Object Level Authorization | [BOLA](Broken-Object-Level-Authorization.md) | [`labs/bola/`](labs/bola/) | Critical |
+| API2 — Broken Authentication | [Auth](API-Broken-Authentication.md) | [`labs/broken-authentication/`](labs/broken-authentication/) | Critical |
+| API3 — Broken Object Property Level Auth | [Mass Assignment](Mass-Assignment.md) | [`labs/bopla-mass-assignment/`](labs/bopla-mass-assignment/) | High–Critical |
+| API4 — Unrestricted Resource Consumption | [Rate Limiting](API-Rate-Limiting.md) | [`labs/resource-consumption/`](labs/resource-consumption/) | Medium–High |
+| API5 — Broken Function Level Authorization | [BFLA](Broken-Function-Level-Authorization.md) | [`labs/bfla/`](labs/bfla/) | Critical |
+| API6 — Unrestricted Access to Sensitive Flows | [Business Flows](Business-Flows.md) | [`labs/business-flows/`](labs/business-flows/) | High |
+| API7 — Server Side Request Forgery | [SSRF](API-SSRF.md) | [`labs/ssrf/`](labs/ssrf/) | Critical |
+| API8 — Security Misconfiguration | [API7–10](API-OWASP-7-to-10.md) | [`labs/security-misconfiguration/`](labs/security-misconfiguration/) | High–Critical |
+| API9 — Improper Inventory Management | [Versioning](API-Versioning-Security.md) | [`labs/improper-inventory/`](labs/improper-inventory/) | High |
+| API10 — Unsafe Consumption of APIs | [API7–10](API-OWASP-7-to-10.md) | [`labs/unsafe-consumption/`](labs/unsafe-consumption/) | High |
+| GraphQL (cross-cutting) | [GraphQL](GraphQL.md) | [`labs/graphql/`](labs/graphql/) | High–Critical |
 
 ---
 
