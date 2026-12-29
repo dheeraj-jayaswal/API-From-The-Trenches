@@ -24,10 +24,14 @@ and in CI.
 | [`business-flows/`](business-flows/) | [API-OWASP-7-to-10.md](../API-OWASP-7-to-10.md) | API6:2023 | No anti-automation on a sensitive flow → quota + single-use + bot checks |
 | [`ssrf/`](ssrf/) | [API-SSRF.md](../API-SSRF.md) | API7:2023 | Unvalidated webhook/fetch URL → scheme/host allow-list + range-block |
 | [`graphql/`](graphql/) | [GraphQL.md](../GraphQL.md) | GraphQL | Introspection + depth/batch DoS → introspection off + depth/cost/batch limits |
+| [`security-misconfiguration/`](security-misconfiguration/) | [API-OWASP-7-to-10.md](../API-OWASP-7-to-10.md) | API8:2023 | Verbose errors + CORS`*`+creds + public actuator → hardened baseline |
+| [`improper-inventory/`](improper-inventory/) | [API-Versioning-Security.md](../API-Versioning-Security.md) | API9:2023 | Deprecated/unpatched v1 + exposed staging + shadow endpoints → managed inventory |
+| [`unsafe-consumption/`](unsafe-consumption/) | [API-OWASP-7-to-10.md](../API-OWASP-7-to-10.md) | API10:2023 | Trusting a third-party response → validate upstream as untrusted input |
 
-*(More drills land as the rollout continues — one per OWASP API Top 10 category + GraphQL. Tool & recon
-pages — Burp, Postman, API-RECON, OpenAPI/Swagger — practise against the local [`vuln-api/`](vuln-api/)
-target added in Phase 2.)*
+**✅ All 11 drills in — the OWASP API Top 10 (2023) + GraphQL (10/10 categories; API6 business-flows is under API-OWASP-7-to-10).**
+
+*(Tool & recon pages — Burp, Postman, API-RECON, OpenAPI/Swagger — practise against the local
+[`vuln-api/`](vuln-api/) target added in Phase 2.)*
 
 ## Conventions
 
