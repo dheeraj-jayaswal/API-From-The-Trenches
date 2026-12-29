@@ -368,6 +368,10 @@ The web frontend migrated to v2 last year. The Android app still uses v1 because
 
 ---
 
+## 🧑‍💻 Hands-On — Runnable Lab (vulnerable → prove → fixed)
+
+> ▶ **Offline skill drill (pure-Python, no deps):** **[`labs/improper-inventory/`](labs/improper-inventory/)** — deprecated/unpatched v1 + exposed staging + shadow endpoints stay reachable → retire versions + managed inventory + CI governance (API9:2023). Dummy `CANARY-7F3A`, non-weaponized. Then practise against the local `labs/vuln-api/` target.
+
 ## 🔗 References
 - [OWASP API9:2023 — Improper Inventory Management](https://owasp.org/API-Security/editions/2023/en/0xa9-improper-inventory-management/)
 - [PortSwigger API Testing — Identifying Supported Versions](https://portswigger.net/web-security/api-testing)
