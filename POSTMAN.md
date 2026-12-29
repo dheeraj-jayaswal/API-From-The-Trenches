@@ -194,7 +194,7 @@ pm.test("Response belongs to authenticated user (BOLA check)", function () {
     const jsonBody = pm.response.json();
     const myUserId = parseInt(pm.environment.get('attacker_user_id'));
     const victimUserId = parseInt(pm.environment.get('victim_user_id'));
-    
+
     // If we requested victim's resource, it should NOT be returned
     if (pm.request.url.toString().includes(victimUserId)) {
         pm.expect(pm.response.code).to.be.oneOf([403, 404]);
@@ -213,7 +213,7 @@ pm.test("Rate limiting enforced after multiple attempts", function () {
     // Run Collection Runner 50 times, check if 429 appears
     const attempts = pm.environment.get('request_count') || 0;
     pm.environment.set('request_count', parseInt(attempts) + 1);
-    
+
     if (parseInt(attempts) > 10) {
         pm.expect(pm.response.code).to.equal(429,
             'Expected 429 after 10 attempts — rate limiting missing');

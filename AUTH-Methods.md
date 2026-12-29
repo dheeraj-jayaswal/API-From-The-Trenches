@@ -419,7 +419,7 @@ Algorithm: HS256
 
 Cracking command:
   hashcat -a 0 -m 16500 jwt.txt /usr/share/wordlists/rockyou.txt
-  
+
 Result:
   Cracked in 47 seconds
   Secret: "company2024"

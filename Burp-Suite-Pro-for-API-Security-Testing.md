@@ -247,7 +247,7 @@ Burp Pro scanner configuration for API-specific testing:
    High confidence findings only → manually verify each
    Ignore: "Missing security headers" — document separately
    Focus: SQL injection, path traversal, SSRF, command injection
-   
+
 5. Never report scanner findings without Repeater verification:
    Scanner flags SQLi → reproduce in Repeater with clear payload
    Screenshot: original request, modified request, response with impact
