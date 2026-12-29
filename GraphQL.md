@@ -336,10 +336,10 @@ Remediation:
   Disable introspection in production:
   # Apollo Server:
   new ApolloServer({ introspection: false })
-  
+
   # Spring GraphQL:
   spring.graphql.schema.introspection.enabled=false
-  
+
   If introspection is needed for development tooling:
   → Restrict to authenticated requests with admin role only
   → Never enable in production without authentication gate
