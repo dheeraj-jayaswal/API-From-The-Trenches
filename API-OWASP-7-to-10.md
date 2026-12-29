@@ -372,6 +372,10 @@ A payment webhook processed without HMAC verification lets any attacker mark any
 
 > ▶ **Offline skill drill (pure-Python, no deps):** **[`labs/unsafe-consumption/`](labs/unsafe-consumption/)** — trusting a third-party API response (role, redirect, size) → validate upstream as untrusted input (API10:2023). Dummy `CANARY-7F3A`, non-weaponized. Then practise against the local `labs/vuln-api/` target.
 
+## 🛡️ Detection & Logging (Defender's View)
+
+Alert on access to management/metrics endpoints (`/actuator/*`, `/metrics`), requests to deprecated or undocumented API versions/hosts (API9), and anomalous or oversized data returned from upstream/third-party APIs the service consumes (API10). Back it with API discovery + config-drift monitoring.
+
 ## 🔗 References
 - [OWASP API8:2023 — Security Misconfiguration](https://owasp.org/API-Security/editions/2023/en/0xa8-security-misconfiguration/)
 - [OWASP API9:2023 — Improper Inventory Management](https://owasp.org/API-Security/editions/2023/en/0xa9-improper-inventory-management/)

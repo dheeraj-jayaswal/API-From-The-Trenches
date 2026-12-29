@@ -326,6 +326,10 @@ A 403 response confirms the endpoint exists. That is the first piece of intellig
 
 > ▶ **Offline skill drill (pure-Python, no deps):** **[`labs/bfla/`](labs/bfla/)** — admin function reachable by a user token → deny-by-default role check (API5:2023). Dummy `CANARY-7F3A`, non-weaponized. Run the `vulnerable_*` then the `fixed_*`, then practise against the local `labs/vuln-api/` target.
 
+## 🛡️ Detection & Logging (Defender's View)
+
+Log role checks on every privileged function. Alert on low-privilege principals hitting admin routes (`403` clusters by account), and on HTTP-method tampering (a principal allowed `GET` attempting `PUT`/`DELETE`/`PATCH` on the same resource).
+
 ## 🔗 References
 - [OWASP API5:2023 — Broken Function Level Authorization](https://owasp.org/API-Security/editions/2023/en/0xa5-broken-function-level-authorization/)
 - [PortSwigger Access Control — Privilege Escalation](https://portswigger.net/web-security/access-control/privilege-escalation)

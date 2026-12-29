@@ -420,6 +420,10 @@ BOLA write access on an email field is not just data tampering — it enables co
 
 > ▶ **Offline skill drill (pure-Python, no deps):** **[`labs/bola/`](labs/bola/)** — object fetched by id with no ownership check → object-level authorization (API1:2023). Dummy `CANARY-7F3A`, non-weaponized. Run the `vulnerable_*` then the `fixed_*`, then practise against the local `labs/vuln-api/` target.
 
+## 🛡️ Detection & Logging (Defender's View)
+
+Log every object access as `(caller_id, object_id, object_owner)` and alert on owner≠caller reads, a single token touching many distinct object ids in a short window, and sequential-id enumeration. BOLA is near-invisible without per-object access logging — add it first.
+
 ## 🔗 References
 - [OWASP API1:2023 — Broken Object Level Authorization](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/)
 - [PortSwigger Access Control Research](https://portswigger.net/web-security/access-control)

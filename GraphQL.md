@@ -367,6 +367,10 @@ An order object (which you own) has a user object field (which might be someone 
 
 > ▶ **Offline skill drill (pure-Python, no deps):** **[`labs/graphql/`](labs/graphql/)** — introspection on + no depth/cost/batch limits → introspection off + depth/cost/batch limits + field authz (GraphQL). Dummy `CANARY-7F3A`, non-weaponized. Run the `vulnerable_*` then the `fixed_*`, then practise against the local `labs/vuln-api/` target.
 
+## 🛡️ Detection & Logging (Defender's View)
+
+Alert on introspection queries in production, deeply nested or high-cost queries (depth/complexity over threshold), large aliased/batched operations in one request, and repeated field-level authorization failures. Log the normalized operation + cost score, not the raw query only.
+
 ## 🔗 References
 - [OWASP GraphQL Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html)
 - [PortSwigger GraphQL API Vulnerabilities](https://portswigger.net/web-security/graphql)
