@@ -328,6 +328,10 @@ IMDSv2 requires a PUT request to obtain a session token before metadata access. 
 
 > ▶ **Offline skill drill (pure-Python, no deps):** **[`labs/ssrf/`](labs/ssrf/)** — unvalidated webhook/fetch URL reaches internal targets → scheme/host allow-list + internal-range block (API7:2023). Dummy `CANARY-7F3A`, non-weaponized. Run the `vulnerable_*` then the `fixed_*`, then practise against the local `labs/vuln-api/` target.
 
+## 🛡️ Detection & Logging (Defender's View)
+
+Monitor **egress** from the API tier: alert on outbound connections to private/loopback/link-local ranges, DNS lookups for cloud-metadata IPs (`169.254.169.254`), and fetches to hosts outside the callback allow-list. Correlate with the user-supplied URL parameter that triggered the request.
+
 ## 🔗 References
 - [OWASP API7:2023 — Server Side Request Forgery](https://owasp.org/API-Security/editions/2023/en/0xa7-server-side-request-forgery/)
 - [OWASP SSRF Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html)

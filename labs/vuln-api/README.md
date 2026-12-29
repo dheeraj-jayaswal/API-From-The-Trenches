@@ -30,6 +30,8 @@ python3 app.py           # http://127.0.0.1:5000/  (spec at /openapi.json)
 | `GET /api/fetch?url=` | API7 SSRF (confined) | [`../ssrf/`](../ssrf/) |
 | `GET /actuator/env` | API8 Misconfiguration | [`../security-misconfiguration/`](../security-misconfiguration/) |
 | `GET /api/v1/users` | API9 Improper inventory | [`../improper-inventory/`](../improper-inventory/) |
+| `POST /api/import?source=` | API10 Unsafe consumption | [`../unsafe-consumption/`](../unsafe-consumption/) |
+| `POST /graphql` | GraphQL (introspection + depth/batch) | [`../graphql/`](../graphql/) |
 
 ## Per-tool practice
 

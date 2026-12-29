@@ -54,6 +54,8 @@ def index():
             "GET /api/fetch?url=": "SSRF (API7) — confined",
             "GET /actuator/env": "Misconfig (API8) — unauth, leaks env",
             "GET /api/v1/users": "Improper inventory (API9) — deprecated unpatched version",
+            "POST /api/import?source=": "Unsafe consumption (API10) — trusts upstream response",
+            "POST /graphql": "GraphQL — introspection on + no depth/batch limit",
         }})
 
 
@@ -136,6 +138,48 @@ def actuator_env():
 def deprecated_v1():
     # BUG: deprecated, undocumented, unpatched version still live (API9)
     return jsonify({"version": "v1-deprecated", "note": "unpatched; should be 410 Gone", "canary": CANARY})
+
+
+GQL_SCHEMA = {
+    "Query": ["me", "user(id)", "orders"],
+    "Mutation": ["updateProfile", "adminDeleteUser", "adminSetRole"],   # admin ops exposed
+    "User": ["id", "email", "role", "passwordHash"],                    # sensitive field in schema
+    "_secret": CANARY,
+}
+
+
+@app.route("/graphql", methods=["POST", "GET"])
+def graphql():
+    # BUG: introspection enabled in prod + no depth/cost/batch limit (GraphQL lab)
+    q = (request.get_json(silent=True) or {}).get("query") if request.method == "POST" else request.args.get("query", "")
+    q = q or ""
+    if "__schema" in q or "introspection" in q.lower():
+        return jsonify({"data": {"__schema": GQL_SCHEMA}})       # full schema dumped
+    if "batch" in q.lower():
+        return jsonify({"note": "no batch/alias limit — thousands of ops per request accepted"})
+    # model unbounded nesting cost
+    depth = q.count("{")
+    return jsonify({"depth": depth, "resolver_calls": 2 ** min(depth, 30),
+                    "note": "no depth/cost limit" if depth > 6 else "ok"})
+
+
+# in-process fake upstream (API10) — no real network
+_UPSTREAM = {"partner": {"user_id": "7", "role": "admin",
+                         "redirect": "http://169.254.169.254/latest/meta-data/",
+                         "balance": "-999999", "notes": "x" * 1000}}
+
+
+@app.route("/api/import", methods=["POST", "GET"])
+def import_from_upstream():
+    # BUG: trusts the third-party/upstream response implicitly (API10 Unsafe Consumption)
+    src = request.args.get("source", "partner")
+    up = _UPSTREAM.get(src, {})
+    if not up:
+        return jsonify({"error": "unknown source"}), 404
+    # trust upstream: role taken from upstream, redirect "followed", no validation
+    return jsonify({"imported": True, "role_from_upstream": up.get("role"),
+                    "followed_redirect": up.get("redirect"), "balance": up.get("balance"),
+                    "note": f"upstream response trusted without validation · {CANARY}"})
 
 
 if __name__ == "__main__":
