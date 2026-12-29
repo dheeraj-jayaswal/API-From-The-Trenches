@@ -322,6 +322,10 @@ A 403 response confirms the endpoint exists. That is the first piece of intellig
 
 ---
 
+## 🧑‍💻 Hands-On — Runnable Lab (vulnerable → prove → fixed)
+
+> ▶ **Offline skill drill (pure-Python, no deps):** **[`labs/bfla/`](labs/bfla/)** — admin function reachable by a user token → deny-by-default role check (API5:2023). Dummy `CANARY-7F3A`, non-weaponized. Run the `vulnerable_*` then the `fixed_*`, then practise against the local `labs/vuln-api/` target.
+
 ## 🔗 References
 - [OWASP API5:2023 — Broken Function Level Authorization](https://owasp.org/API-Security/editions/2023/en/0xa5-broken-function-level-authorization/)
 - [PortSwigger Access Control — Privilege Escalation](https://portswigger.net/web-security/access-control/privilege-escalation)
