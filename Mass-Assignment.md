@@ -355,6 +355,10 @@ If the application is vulnerable to BOLA (any user can update any other user's p
 
 ---
 
+## 🧑‍💻 Hands-On — Runnable Lab (vulnerable → prove → fixed)
+
+> ▶ **Offline skill drill (pure-Python, no deps):** **[`labs/bopla-mass-assignment/`](labs/bopla-mass-assignment/)** — mass assignment + excessive data exposure → write/read property allow-lists (API3:2023). Dummy `CANARY-7F3A`, non-weaponized. Run the `vulnerable_*` then the `fixed_*`, then practise against the local `labs/vuln-api/` target.
+
 ## 🔗 References
 - [OWASP API3:2023 — Broken Object Property Level Authorization](https://owasp.org/API-Security/editions/2023/en/0xa3-broken-object-property-level-authorization/)
 - [PortSwigger Mass Assignment](https://portswigger.net/web-security/api-testing/server-side-parameter-pollution)

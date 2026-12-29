@@ -447,6 +447,10 @@ A 6-digit OTP has 1,000,000 combinations. With no rate limiting, a single automa
 
 ---
 
+## 🧑‍💻 Hands-On — Runnable Lab (vulnerable → prove → fixed)
+
+> ▶ **Offline skill drill (pure-Python, no deps):** **[`labs/broken-authentication/`](labs/broken-authentication/)** — `alg:none` JWT + API key in the URL → pinned-alg verified token + header-only key (API2:2023). Dummy `CANARY-7F3A`, non-weaponized. Run the `vulnerable_*` then the `fixed_*`, then practise against the local `labs/vuln-api/` target.
+
 ## 🔗 References
 - [OWASP API2:2023 — Broken Authentication](https://owasp.org/API-Security/editions/2023/en/0xa2-broken-authentication/)
 - [PortSwigger Authentication Vulnerabilities](https://portswigger.net/web-security/authentication)
